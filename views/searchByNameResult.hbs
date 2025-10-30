@@ -1,0 +1,17 @@
+{{#if properties.length}}
+  <h2>Found {{properties.length}} Property(s)</h2>
+  {{#each properties}}
+    <ul>
+      <li><strong>ID:</strong> {{this.id}}</li>
+      <li><strong>Name:</strong> {{this.NAME}}</li>
+      <li><strong>Country:</strong> {{this.country}}</li>
+      <li><strong>Room Type:</strong> {{this.room_type}}</li>
+      <li><strong>Thumbnail:</strong> <img src="{{this.thumbnail}}" width="150"/></li>
+    </ul>
+    <hr>
+  {{/each}}
+  <a href="/search/name">Search Another Property</a>
+{{else}}
+  <h3>No properties found containing "{{searchName}}"</h3>
+  <a href="/search/name">Try Again</a>
+{{/if}}

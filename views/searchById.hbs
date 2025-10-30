@@ -1,0 +1,14 @@
+<h2>Search Airbnb by Property_ID</h2>
+<form method="GET" action="/search/id/result">
+  <label for="propertyId">Enter Property_ID:</label>
+  <input type="text" id="propertyId" name="propertyId" required>
+  <button type="submit">Search</button>
+</form>
+
+{{#if errors}}
+  <ul style="color:red;">
+    {{#each errors}}
+      <li>{{this.msg}}</li>
+    {{/each}}
+  </ul>
+{{/if}}

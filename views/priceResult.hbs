@@ -1,0 +1,42 @@
+<h1>{{title}}</h1>
+
+{{#if properties.length}}
+  <table class="viewdata-table">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Property ID</th>
+        <th>Name</th>
+        <th>Country</th>
+        <th>Room Type</th>
+        <th>Price</th>
+        <th>Service Fee</th>
+        <th>Thumbnail</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{#each properties}}
+        <tr>
+          <td>{{@index}}</td>
+          <td>{{id}}</td>
+          <td>{{NAME}}</td>
+          <td>{{country}}</td>
+          <td>{{this.[room type]}}</td>
+          <td>{{price}}</td>
+          <td>{{#if this.[service fee]}}{{this.[service fee]}}{{else}}0{{/if}}</td>
+          <td class="image-cell">
+            {{#if thumbnail}}
+              <img src="{{thumbnail}}" alt="{{NAME}}" class="thumb">
+            {{else}}
+              <em>No Image</em>
+            {{/if}}
+          </td>
+        </tr>
+      {{/each}}
+    </tbody>
+  </table>
+
+  <p>Total Properties: {{properties.length}}</p>
+{{else}}
+  <p>No properties found in the price range ${{minPrice}} - ${{maxPrice}}.</p>
+{{/if}}

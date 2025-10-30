@@ -1,0 +1,45 @@
+<h1>{{title}}</h1>
+
+{{#if airbnbData.length}}
+  <table class="viewdata-table">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Property ID</th>
+        <th>Name</th>
+        <th>Country</th>
+        <th>Room Type</th>
+        <th>Price</th>
+        <th>Service Fee</th>
+        <th>Thumbnail</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{#each airbnbData}}
+        {{!-- Only show rows with service fee if using /viewData/clean --}}
+        {{#if this.[service fee]}}
+          <tr>
+            <td>{{@index}}</td>
+            <td>{{this.id}}</td>
+            <td>{{this.NAME}}</td>
+            <td>{{this.country}}</td>
+            <td>{{this.[room type]}}</td>
+            <td>{{this.price}}</td>
+            <td>{{this.[service fee]}}</td>
+            <td class="image-cell">
+              {{#if this.thumbnail}}
+                <img src="{{this.thumbnail}}" alt="{{this.NAME}}" class="thumb">
+              {{else}}
+                <em>No Image</em>
+              {{/if}}
+            </td>
+          </tr>
+        {{/if}}
+      {{/each}}
+    </tbody>
+  </table>
+
+  <p>Total Properties: {{airbnbData.length}}</p>
+{{else}}
+  <p>No listings found with valid service fees.</p>
+{{/if}}

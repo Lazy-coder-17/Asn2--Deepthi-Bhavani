@@ -1,0 +1,19 @@
+{{#if property}}
+  <h2>Property Found!</h2>
+  <ul>
+    <li><strong>ID:</strong> {{property.id}}</li>
+    <li><strong>Name:</strong> {{property.NAME}}</li>
+    <li><strong>Country:</strong> {{property.country}}</li>
+    <li><strong>Room Type:</strong> {{property.room_type}}</li>
+    <li><strong>Thumbnail:</strong> <img src="{{property.thumbnail}}" width="200"/></li>
+    <li><strong>Images:</strong>
+      {{#each property.images}}
+        <img src="{{this}}" width="150"/>
+      {{/each}}
+    </li>
+  </ul>
+  <a href="/search/id">Search Another Property</a>
+{{else}}
+  <h3>Property_ID {{searchId}} not found!</h3>
+  <a href="/search/id">Try Again</a>
+{{/if}}

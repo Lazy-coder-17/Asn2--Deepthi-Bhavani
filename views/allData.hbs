@@ -1,0 +1,16 @@
+<h2>Property at Index {{index}}</h2>
+
+<ul>
+  <li><strong>ID:</strong> {{property.id}}</li>
+  <li><strong>Name:</strong> {{property.NAME}}</li>
+  <li><strong>Country:</strong> {{property.country}}</li>
+  <li><strong>Room Type:</strong> {{property.room_type}}</li>
+  <li><strong>Thumbnail:</strong> <img src="{{property.thumbnail}}" width="200"/></li>
+  <li><strong>Images:</strong>
+    {{#each property.images}}
+      <img src="{{this}}" width="150"/>
+    {{/each}}
+  </li>
+</ul>
+
+<a href="/data/0">Go to first property</a>
